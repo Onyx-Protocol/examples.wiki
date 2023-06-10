@@ -56,3 +56,9 @@ After emitted event ``Redeem`` which means successful redeem we can check balanc
 ``await oUSDC.callStatic.balanceOfUnderlying(signerAddress)`` - 0 ($0)  
 
 Now we have zero-like account liquidity because of redeemed supplied oTokens, we can't borrow assets anymore  
+
+
+### Full example of supply-borrow-repay-redeem:
+[Code](https://github.com/Onyx-Protocol/liquidation/blob/master/scripts/supplyBorrowRepayRedeem.js)  
+Run it ``npm run supplyBorrowRepayRedeem``
+
