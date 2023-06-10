@@ -29,3 +29,9 @@ After emitted event ``LiquidateBorrow`` which means successful borrow liquidatio
 Borrower account liquidity increased due to our liquidation  
 ``await XCN.balanceOf(signerAddress)`` - our XCN balance decreased due to spending XCN tokens to liquidate half of the borrow  
 ``await oXCN.callStatic.balanceOfUnderlying(signerAddress)`` - our oXCN balance increased (spent XCN tokens for liquidation + seized oXCN from borrower collateral)  
+
+
+
+#### Full example of liquidations:  
+[Code](https://github.com/Onyx-Protocol/liquidation/blob/master/scripts/liquidation.js)  
+Run it ``npm run liquidate``
