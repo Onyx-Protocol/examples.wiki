@@ -32,6 +32,6 @@ Borrower account liquidity increased due to our liquidation
 
 
 
-#### Full example of liquidations:  
+### Full example of liquidations:  
 [Code](https://github.com/Onyx-Protocol/liquidation/blob/master/scripts/liquidation.js)  
 Run it ``npm run liquidate``
