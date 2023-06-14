@@ -2,5 +2,5 @@ Welcome to Onyx Protocol Examples wiki. In order to try running Examples yoursel
 
 List of Examples:
 * [[Liquidation]]
-* [[Supply-Borrow-Repay-Redeem]]
+* [[Supply Borrow Repay Redeem]]
 
