@@ -29,8 +29,6 @@ await Comptroller.getAssetsIn(borrowerAddress) // Returns the address of oXCN co
 
 ## Liquidate borrow step-by-step
 
-To run the liquidation scenario: `npm run liquidation`
-
 Get borrow balance in the underlying for oXCN token (XCN):
 
 ```javascript
@@ -53,5 +51,7 @@ await oXCN.callStatic.balanceOfUnderlying(signerAddress) // The liquidator's oXC
 Borrower account liquidity is increased and became positive after the liquidation.
 
 ## Full example code
+
+To run the liquidation scenario: `npm run liquidation`
 
 [Code](https://github.com/Onyx-Protocol/liquidation/blob/master/scripts/liquidation.js)  
