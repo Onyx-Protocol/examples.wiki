@@ -1,43 +1,10 @@
-## Welcome to Onyx Protocol Examples wiki.
+## Onyx Protocol DeFi Examples wiki
+
+This guide helps to understand how blockchain contracts works on examples of Onyx Protocol Supply-Borrow-Repay-Redeem and Liquidate scenarios, and offers a step-by-step guide on how to run them by yourself.
+
+For installation, see [Readme.md](https://github.com/Onyx-Protocol/examples).
 
 List of Examples:
+
 * [[Liquidation]]
 * [[Supply Borrow Repay Redeem]]
-
-## Installation and Usage
-
-### Requirements
-
-* Node.js v14+
-
-### Setup
-
-```
-npm install
-```
-
-### Pre-launch tuning
-
-Before running, copy ``.env.example`` file as ```.env```.
-```
-cp .env.example .env
-```
-
-Change the existing fields to run examples with your own parameters:  
-``MAINNET_RPC_URL`` - Ethereum Mainnet RPC URL  
-``XCN_ADDRESS`` - XCN holder address from mainnet with some huge amount of XCN tokens  
-``XCN_BORROWER_ADDRESS`` - XCN borrower address from mainnet with XCN borrowed assets and negative account liquidity  
-``USDC_ADDRESS`` - USDC holder address from mainnet with some huge amount of USDC tokens
-
-### Running Liquidation sample:
-
-```
-npm run liquidation
-```
-
-### Running Supply Borrow Repay Redeem sample:
-
-```
-npm run supplyBorrowRepayRedeem
-```
-
