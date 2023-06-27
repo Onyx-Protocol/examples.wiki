@@ -1,37 +1,57 @@
-### How to liquidate a borrow step-by-step  
+# Liquidation DeFi scenario
 
-In this example we will liquidate a borrow based on oXCN (XCN) asset underlying for ``0xb5Cd64ba87E6f7FBD356b517BB7a279040C8Ac2a`` address.  
-We must have some XCN tokens to liquidate a borrow.  
+In this example we will liquidate a borrow based on oXCN (XCN) asset underlying for `0xb5Cd64ba87E6f7FBD356b517BB7a279040C8Ac2a` address.
 
-### Preparations:  
-Enter markets with borrow-asset:  
-``await Comptroller.enterMarkets([oXCN.address])``  
+See detailed description on the [Onyx blog](blog.onyx.org/).
+
+## Preparations
+
+Enter markets with borrow-asset:
+
+```javascript
+await Comptroller.enterMarkets([oXCN.address])
+```
 
 Allow oTokens contract and Comptroller to transfer tokens:  
-``await XCN.approve(oXCN.address, bank)``  
-``await XCN.approve(Comptroller.address, bank)``  
 
-Let's check our oXCN balance:  
-``await oXCN.callStatic.balanceOfUnderlying(signerAddress)`` - 0 ($0)  
+```javascript
+await XCN.approve(oXCN.address, bank)
+await XCN.approve(Comptroller.address, bank)
+```
 
-``await Comptroller.getAccountLiquidity(borrowerAddress)`` - check borrower account liquidity, it's negative, that's allows us to liquidate his borrow.  
-``await Comptroller.getAssetsIn(borrowerAddress)`` - returns address of oXCN, it means borrow is supplied by oXCN tokens.  
+Check the balances and liquidity:
 
-### Liquidate borrow
-Get borrow balance in underlying token (XCN):  
-``const borrowedBalance = await oXCN.callStatic.borrowBalanceCurrent(borrowerAddress)``  
+```javascript
+await oXCN.callStatic.balanceOfUnderlying(signerAddress) // $0
+await Comptroller.getAccountLiquidity(borrowerAddress) // Check borrower account liquidity, it's negative, -> liquidate his borrow
+await Comptroller.getAssetsIn(borrowerAddress) // Returns the address of oXCN contract, it means the collateral is supplied by oXCN tokens
+```
 
-Liquidate a half of borrowed balance:  
-```oXCN.liquidateBorrow(borrowerAddress, borrowedBalance.div(2), oXCN.address)```  
+## Liquidate borrow step-by-step
 
+To run the liquidation scenario: `npm run liquidation`
 
-After emitted event ``LiquidateBorrow`` which means successful borrow liquidation we can check balances:  
-Borrower account liquidity increased due to our liquidation  
-``await XCN.balanceOf(signerAddress)`` - our XCN balance decreased due to spending XCN tokens to liquidate half of the borrow  
-``await oXCN.callStatic.balanceOfUnderlying(signerAddress)`` - our oXCN balance increased (spent XCN tokens for liquidation + seized oXCN from borrower collateral)  
+Get borrow balance in the underlying for oXCN token (XCN):
 
+```javascript
+const borrowedBalance = await oXCN.callStatic.borrowBalanceCurrent(borrowerAddress)
+```
 
+Liquidate a half of borrowed balance:
 
-### Full example of liquidations:  
+```javascript
+oXCN.liquidateBorrow(borrowerAddress, borrowedBalance.div(2), oXCN.address)
+```
+
+After emitted event `LiquidateBorrow`, which means successful borrow liquidation, check balances again:
+
+```javascript
+await XCN.balanceOf(signerAddress) // The liquidator's balance decreased due to spending XCN tokens to liquidate half of the borrow  
+await oXCN.callStatic.balanceOfUnderlying(signerAddress) // The liquidator's oXCN balance increased due to seized collateral from the borrower and liquidation bonus
+```
+
+Borrower account liquidity is increased and became positive after the liquidation.
+
+## Full example code
+
 [Code](https://github.com/Onyx-Protocol/liquidation/blob/master/scripts/liquidation.js)  
-Run it ``npm run liquidation``
