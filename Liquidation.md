@@ -2,7 +2,7 @@
 
 In this example we will liquidate a borrow based on oXCN (XCN) asset underlying for `0xb5Cd64ba87E6f7FBD356b517BB7a279040C8Ac2a` address.
 
-See detailed description on the [Onyx blog](blog.onyx.org/).
+See detailed description on the [Onyx blog](https://blog.onyx.org/running-supply-borrow-repay-redeem-and-liquidate-defi-test-scenarios-d950e8b374df).
 
 ## Preparations
 

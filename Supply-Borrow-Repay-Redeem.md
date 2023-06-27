@@ -2,7 +2,7 @@
 
 In this example we will Supply USDC, Borrow USDT, then Repay USDT, and finally Redeem USDC step by step, impersonating `0x7713974908Be4BEd47172370115e8b1219F4A5f0` account.
 
-See detailed description on the [Onyx blog](blog.onyx.org/).
+See detailed description on the [Onyx blog](https://blog.onyx.org/running-supply-borrow-repay-redeem-and-liquidate-defi-test-scenarios-d950e8b374df).
 
 ## Preparations
 
